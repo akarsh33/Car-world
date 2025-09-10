@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+  <h1 class="text-center text-4xl font-bold my-5">Car World</h1>
+
+  <div class="flex flex-col md:flex-row justify-around gap-8 mx-5">
+
+    <!-- Add Car -->
+    <div class="w-full max-w-sm p-6 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
+      <h5 class="text-xl font-medium mb-4">Enter Car Details</h5>
+      <input id="brand" type="text" placeholder="Car Brand"
+        class="w-full p-2 mb-3 rounded bg-gray-700 text-white border border-gray-600" required>
+      <input id="price" type="text" placeholder="Car Price"
+        class="w-full p-2 mb-3 rounded bg-gray-700 text-white border border-gray-600" required>
+      <input id="key" type="text" placeholder="Key"
+        class="w-full p-2 mb-3 rounded bg-gray-700 text-white border border-gray-600" required>
+      <button onclick="addCars()"
+        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded">ADD</button>
+    </div>
+
+    <!-- Retrieve Car -->
+    <div class="w-full max-w-sm p-6 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
+      <h5 class="text-xl font-medium mb-4">Enter Key to Retrieve Car</h5>
+      <input id="searchkey" type="text" placeholder="Key"
+        class="w-full p-2 mb-3 rounded bg-gray-700 text-white border border-gray-600" required>
+      <button onclick="retrieve()"
+        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded">SEARCH</button>
+      <div id="result" class="mt-4 text-gray-300"></div>
+    </div>
+
+    <!-- Delete Car -->
+    <div class="w-full max-w-sm p-6 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
+      <h5 class="text-xl font-medium mb-4">Enter Key to Delete Car</h5>
+      <input id="deletekey" type="text" placeholder="Key"
+        class="w-full p-2 mb-3 rounded bg-gray-700 text-white border border-gray-600" required>
+      <button onclick="deleteItem()"
+        class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded">DELETE</button>
+    </div>
+
+  </div>
+
+  <script>
+    function addCars() {
+      const carDetails = {
+        car_name: brand.value,
+        car_price: price.value,
+        car_key: key.value
+      };
+      if (!carDetails.car_name || !carDetails.car_price || !carDetails.car_key) {
+        alert("Please fill all fields.");
+        return;
+      }
+      if (localStorage.getItem(carDetails.car_key)) {
+        alert("Car already added.");
+      } else {
+        localStorage.setItem(carDetails.car_key, JSON.stringify(carDetails));
+        alert("Car added successfully.");
+      }
+    }
+
+    function retrieve() {
+      const searchKey = searchkey.value;
+      const resultDiv = document.getElementById('result');
+      const car = JSON.parse(localStorage.getItem(searchKey));
+      if (car) {
+        resultDiv.innerHTML = `<ul class='space-y-1 text-gray-300'>
+                    <li>Key: ${car.car_key}</li>
+                    <li>Brand: ${car.car_name}</li>
+                    <li>Price: ${car.car_price}</li>
+                </ul>`;
+      } else {
+        alert("Key not found.");
+        resultDiv.innerHTML = '';
+      }
+    }
+
+    function deleteItem() {
+      const deleteKey = deletekey.value;
+      if (localStorage.getItem(deleteKey)) {
+        localStorage.removeItem(deleteKey);
+        alert("Deleted successfully.");
+      } else {
+        alert("Key does not exist.");
+      }
+    }
+  </script>
+
+</body>
+
+</html>
